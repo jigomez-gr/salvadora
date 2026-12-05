@@ -330,9 +330,9 @@ export const FALLBACK_CRM_SERVICES: CrmService[] = [
     id: "3886172f-4a00-4af7-9d5f-5c4015e07f9c",
     name: "Baño de Gong y Meditación Sonora",
     serviceType: "event",
-    description: "Un sábado al mes (el último sábado de cada mes). Sesión completa de 2 horas: preparación, baño de sonido envolvente con gongs y meditación integradora. Próxima sesión: Sábado 21 de Noviembre de 2026 (18:00 a 20:00). Aforo máximo: 30 personas. Precio: 16€. Pago en el centro.",
-    scheduleText: "Sábado 21 de Noviembre (18:00 a 20:00)",
-    eventDatesText: "Sábado 21 de Noviembre de 2026 (18:00 a 20:00)",
+    description: "Un sábado al mes. Sesión completa de 2 horas: preparación, baño de sonido envolvente con gongs y meditación integradora. Próxima sesión: Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h. Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa). Aforo máximo: 30 personas. 16 € · 14 € alumnos o si vienes acompañado/a.",
+    scheduleText: "Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h",
+    eventDatesText: "📅 Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h\n📍 Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa)\n💛 16 € · 14 € alumnos o si vienes acompañado/a",
     durationMinutes: 120,
     price: "16.00",
     currency: "EUR",
@@ -340,7 +340,7 @@ export const FALLBACK_CRM_SERVICES: CrmService[] = [
     allowedModalities: ["in_person"],
     firstClassFree: false,
     freeForYogaStudents: false,
-    textoespecifico: "Próxima sesión confirmada: Sábado 21 de Noviembre de 2026 de 18:00 a 20:00 h. Mejoraremos el Hígado. Precio: 16 € (14 € si vienes acompañado/acompañada).",
+    textoespecifico: "🔔 *Baño de Gong · Especial Cierre del Año*\n✨ Especial Sistema Inmunitario",
     flyerUrl: "/flyers/banogongparticular.jpg",
     flyerParticularUrl: "/flyers/banogongparticular.jpg",
     videoParticularUrl: "/videos/Bano-de-Gong_particular.mp4",
@@ -625,16 +625,19 @@ export async function fetchCrmServices(filters?: {
 
         let textoespecifico = s.textoespecifico;
         if (isGong) {
-          eventDatesText = s.eventDatesText || s.scheduleText || "Sábado 21 de Noviembre de 2026 (18:00 a 20:00)";
-          scheduleText = s.scheduleText || s.eventDatesText || "Sábado 21 de Noviembre (18:00 a 20:00)";
-          textoespecifico = s.textoespecifico || "Próxima sesión confirmada: Sábado 21 de Noviembre de 2026 de 18:00 a 20:00 h. Mejoraremos el Hígado. Precio: 16 € (14 € si vienes acompañado/acompañada).";
+          eventDatesText =
+            "📅 Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h\n📍 Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa)\n💛 16 € · 14 € alumnos o si vienes acompañado/a";
+          scheduleText = "Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h";
+          textoespecifico =
+            "🔔 *Baño de Gong · Especial Cierre del Año*\n✨ Especial Sistema Inmunitario";
           if (description) {
             description = description
-              .replace(/31\s*de\s*octubre/gi, "21 de Noviembre")
-              .replace(/26\s*de\s*septiembre/gi, "21 de Noviembre")
-              .replace(/17\s*de\s*octubre/gi, "21 de Noviembre");
+              .replace(/31\s*de\s*octubre/gi, "12 de diciembre")
+              .replace(/26\s*de\s*septiembre/gi, "12 de diciembre")
+              .replace(/17\s*de\s*octubre/gi, "12 de diciembre")
+              .replace(/21\s*de\s*Noviembre/gi, "12 de diciembre");
           }
-          // Siempre servir los flyers actualizados con fecha 21 de Noviembre
+          // Siempre servir los flyers y vídeo actualizados con fecha 12 de diciembre de 2026
           flyerUrl = "/flyers/banogongparticular.jpg";
           flyerParticularUrl = "/flyers/banogongparticular.jpg";
           flyerPath = "public/flyers/banogongparticular.jpg";

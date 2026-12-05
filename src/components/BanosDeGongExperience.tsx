@@ -52,7 +52,7 @@ export default function BanosDeGongExperience({
   const nextDateText =
     gongService.eventDatesText ||
     gongService.scheduleText ||
-    "Sábado 21 de Noviembre de 2026 (18:00 a 20:00)";
+    "📅 Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h\n📍 Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa)\n💛 16 € · 14 € alumnos o si vienes acompañado/a";
   const durationText = gongService.durationMinutes
     ? `${Math.floor(gongService.durationMinutes / 60)} horas`
     : "2 horas (120 min)";
