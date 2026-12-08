@@ -25,6 +25,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/mejorar-asanas`,
     },
     {
+      url: `${baseUrl}/meditacion`,
+    },
+    {
+      url: `${baseUrl}/puja-de-gong`,
+    },
+    {
+      url: `${baseUrl}/gestalt`,
+    },
+    {
+      url: `${baseUrl}/constelaciones`,
+    },
+    {
+      url: `${baseUrl}/encuentros`,
+    },
+    {
+      url: `${baseUrl}/ayuno`,
+    },
+    {
+      url: `${baseUrl}/bienestar-experience`,
+    },
+    {
       url: `${baseUrl}/bienestar-experience/mas-alla-del-tumor`,
     },
     {
