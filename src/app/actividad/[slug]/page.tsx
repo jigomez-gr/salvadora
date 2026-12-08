@@ -22,6 +22,87 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+const SITE_URL = "https://salvadoraconesa.es";
+
+function resolveCanonicalActivityUrl(slug: string, activity: { name: string }): string {
+  if (/baño de gong/i.test(activity.name)) {
+    return `${SITE_URL}/banos-de-gong`;
+  }
+  if (slug === "practica-yoga" || slug === "practica__yoga" || slug === "yoga") {
+    return `${SITE_URL}/practica-yoga`;
+  }
+  if (
+    slug === "meditacion" ||
+    slug === "meditaciones" ||
+    slug === "meditaciones-guiadas" ||
+    slug === "kundalini-yoga" ||
+    slug === "kundalini-yoga-meditacion"
+  ) {
+    return `${SITE_URL}/meditacion`;
+  }
+  if (
+    slug === "puja" ||
+    slug === "puja-de-gong" ||
+    slug === "puja-de-gongs" ||
+    slug === "puja__gong" ||
+    slug === "la-puja-de-gong"
+  ) {
+    return `${SITE_URL}/puja-de-gong`;
+  }
+  if (
+    slug === "gestalt" ||
+    slug === "terapia-gestalt" ||
+    slug === "terapia__gestalt" ||
+    slug === "psicoterapia-gestalt" ||
+    /gestalt/i.test(activity.name)
+  ) {
+    return `${SITE_URL}/gestalt`;
+  }
+  if (
+    slug === "constelaciones" ||
+    slug === "constelaciones-familiares" ||
+    slug === "constelaciones__familiares" ||
+    slug === "constelar" ||
+    slug === "participante" ||
+    /constelaci/i.test(activity.name)
+  ) {
+    return `${SITE_URL}/constelaciones`;
+  }
+  if (
+    slug === "encuentros" ||
+    slug === "encuentros-de-mujeres" ||
+    slug === "encuentros__mujeres" ||
+    slug === "mujeres" ||
+    slug === "encuentro-mujeres" ||
+    /mujeres|encuentro/i.test(activity.name)
+  ) {
+    return `${SITE_URL}/encuentros`;
+  }
+  if (
+    slug === "ayuno" ||
+    slug === "ayunos" ||
+    slug === "ayuno-terapeutico" ||
+    slug === "retiro-ayuno" ||
+    slug === "retiro-de-ayuno" ||
+    slug === "retiro-de-ayuno-terapeutico" ||
+    /ayuno/i.test(activity.name)
+  ) {
+    return `${SITE_URL}/ayuno`;
+  }
+  if (
+    slug === "bienestar" ||
+    slug === "bienestar-experience" ||
+    slug === "actividades-especiales" ||
+    slug === "act-especiales" ||
+    slug === "especiales" ||
+    slug === "mas-alla-del-tumor" ||
+    /bienestar|longevidad/i.test(activity.name)
+  ) {
+    return `${SITE_URL}/bienestar-experience`;
+  }
+  return `${SITE_URL}/actividad/${slug}`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { services, businessName } = await fetchCrmServices();
@@ -34,6 +115,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const canonicalUrl = resolveCanonicalActivityUrl(slug, activity);
+
   const rawFlyer =
     activity.flyerParticularUrl ||
     activity.flyerParticularPath ||
@@ -42,8 +125,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const flyerPreview = rawFlyer
     ? rawFlyer.startsWith("http")
       ? rawFlyer
-      : `https://salvadora.jigretera.com/${rawFlyer.replace(/^\/?(public\/)?/, "")}`
-    : "https://salvadora.jigretera.com/imagenes/01_05_yoga_sala_centro_1920x1080.jpg";
+      : `${SITE_URL}/${rawFlyer.replace(/^\/?(public\/)?/, "")}`
+    : `${SITE_URL}/imagenes/01_05_yoga_sala_centro_1920x1080.jpg`;
 
   const datesText = activity.eventDatesText || activity.scheduleText || "Fechas disponibles";
   const desc = `${activity.name} en Escuela de Yoga Salvadora Conesa (Fuenlabrada). ${datesText}. Consulta el vídeo explicativo y flyer oficial.`;
@@ -51,10 +134,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `🎬📄 ${activity.name} · Ficha Multimedia | ${businessName}`,
     description: desc,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `🎬📄 ${activity.name} · Vídeo y Flyer Oficial`,
       description: desc,
-      url: `https://salvadora.jigretera.com/actividad/${slug}`,
+      url: canonicalUrl,
       siteName: "Escuela de Yoga Salvadora Conesa",
       images: [
         {
