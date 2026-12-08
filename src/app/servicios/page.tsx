@@ -44,6 +44,32 @@ import {
 } from "@/lib/crmServices";
 import { FormattedTextWithLinks } from "@/components/FormattedTextWithLinks";
 
+function getServiceDetailHref(act: CrmService): string | null {
+  const name = (act.name || "").toLowerCase();
+  if (name.includes("meditaci") && !name.includes("gong") && !name.includes("sonor")) {
+    return "/meditacion";
+  }
+  if (name.includes("puja")) {
+    return "/puja-de-gong";
+  }
+  if (name.includes("gestalt")) {
+    return "/gestalt";
+  }
+  if (name.includes("constelaci")) {
+    return "/constelaciones";
+  }
+  if (name.includes("encuentro") && name.includes("mujer")) {
+    return "/encuentros";
+  }
+  if (name.includes("ayuno")) {
+    return "/ayuno";
+  }
+  if (name.includes("bienestar experience")) {
+    return "/bienestar-experience";
+  }
+  return null;
+}
+
 function ServiceMediaPreview({ act }: { act: CrmService }) {
   const rawVideo = act.videoParticularUrl || act.videoParticularPath || act.videoUrl || act.videoPath;
   const videoSrc = rawVideo
@@ -1090,6 +1116,7 @@ function ServiciosContent() {
               {catServices.map((act) => {
                 const meta = getCategoryMeta(act);
                 const isBienestar = act.name.toLowerCase().includes("bienestar experience");
+                const detailHref = getServiceDetailHref(act);
                 const priceDisplay = formatServicePrice(act);
                 const durationDisplay = formatDuration(act.durationMinutes);
                 const isLongPrice = Boolean(act.sinpreciodefinitivo === "S" || (priceDisplay && priceDisplay.length > 18));
@@ -1143,7 +1170,13 @@ function ServiciosContent() {
                             </div>
                             <div>
                               <h4 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-[#800020] transition-colors leading-snug">
-                                {act.name}
+                                {detailHref ? (
+                                  <Link href={detailHref} className="hover:underline underline-offset-4">
+                                    {act.name}
+                                  </Link>
+                                ) : (
+                                  act.name
+                                )}
                               </h4>
                               <p className="text-xs font-semibold text-emerald-700 mt-0.5">
                                 {priceDisplay} • {act.allowedModalities?.map((m) => m === "in_person" ? "Presencial" : m === "virtual" ? "Online" : m).join(" · ") || "Presencial y Online"}
@@ -1194,7 +1227,13 @@ function ServiciosContent() {
                           {!isLongPrice ? (
                             <div className="flex items-start justify-between gap-3 mb-2">
                               <h4 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#800020] transition-colors leading-snug flex-1 min-w-0">
-                                {act.name}
+                                {detailHref ? (
+                                  <Link href={detailHref} className="hover:underline underline-offset-4">
+                                    {act.name}
+                                  </Link>
+                                ) : (
+                                  act.name
+                                )}
                               </h4>
                               {priceDisplay && (
                                 <span className="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg text-xs border border-emerald-200 shrink-0 whitespace-nowrap self-start">
@@ -1205,7 +1244,13 @@ function ServiciosContent() {
                           ) : (
                             <div className="mb-2.5">
                               <h4 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#800020] transition-colors leading-snug">
-                                {act.name}
+                                {detailHref ? (
+                                  <Link href={detailHref} className="hover:underline underline-offset-4">
+                                    {act.name}
+                                  </Link>
+                                ) : (
+                                  act.name
+                                )}
                               </h4>
                               {priceDisplay && (
                                 <div className="mt-2">
@@ -1299,6 +1344,14 @@ function ServiciosContent() {
 
                     {/* Action Buttons */}
                     <div className="pt-3 border-t border-stone-100 space-y-2.5">
+                      {detailHref && (
+                        <Link
+                          href={detailHref}
+                          className="w-full py-2 px-3 bg-stone-50 hover:bg-stone-100 text-[#0B4A72] hover:text-[#800020] border border-stone-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5"
+                        >
+                          Ver ficha de {act.name} <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
                       <button
                         onClick={() => handleServiceSelect(act)}
                         className="w-full py-3 px-4 bg-[#800020] hover:bg-[#800020]/90 text-white rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
@@ -1363,6 +1416,7 @@ function ServiciosContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {uncategorizedServices.map((act) => {
               const meta = getCategoryMeta(act);
+              const detailHref = getServiceDetailHref(act);
               const priceDisplay = formatServicePrice(act);
               const durationDisplay = formatDuration(act.durationMinutes);
               const isLongPrice = Boolean(act.sinpreciodefinitivo === "S" || (priceDisplay && priceDisplay.length > 18));
@@ -1387,7 +1441,13 @@ function ServiciosContent() {
                     <ServiceMediaPreview act={act} />
 
                     <h4 className="font-serif text-base font-bold text-stone-900 mb-1.5 leading-snug">
-                      {act.name}
+                      {detailHref ? (
+                        <Link href={detailHref} className="hover:underline underline-offset-4">
+                          {act.name}
+                        </Link>
+                      ) : (
+                        act.name
+                      )}
                     </h4>
 
                     {isLongPrice && priceDisplay && (
@@ -1464,6 +1524,14 @@ function ServiciosContent() {
                   </div>
 
                   <div className="pt-2 border-t border-stone-100 space-y-2">
+                    {detailHref && (
+                      <Link
+                        href={detailHref}
+                        className="w-full py-1.5 px-3 bg-stone-50 hover:bg-stone-100 text-[#0B4A72] hover:text-[#800020] border border-stone-200 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1"
+                      >
+                        Ver ficha de {act.name} <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                     <button
                       onClick={() => handleServiceSelect(act)}
                       className="w-full py-2 px-3 bg-[#800020] hover:bg-[#800020]/90 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1 cursor-pointer"

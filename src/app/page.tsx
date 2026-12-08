@@ -489,14 +489,23 @@ export default async function Home() {
             </div>
 
             {/* Block 2 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Sparkles className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/meditacion" className="hover:underline">
+                    Kundalini Yoga &amp; Meditación
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Prácticas dinámicas de elevación de la energía vital combinando kriyas, pranayama y mantras.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Kundalini Yoga & Meditación</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Prácticas dinámicas de elevación de la energía vital combinando kriyas, pranayama y mantras.
-              </p>
+              <Link href="/meditacion" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 3 */}
@@ -511,69 +520,123 @@ export default async function Home() {
             </div>
 
             {/* Block 4 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Moon className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Moon className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/puja-de-gong" className="hover:underline">
+                    La Puja de Gong
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Una sublime experiencia de 8 horas continuadas de gongs en relevos durante toda la noche.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">La Puja de Gong</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Una sublime experiencia de 8 horas continuadas de gongs en relevos durante toda la noche.
-              </p>
+              <Link href="/puja-de-gong" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 5 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Heart className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Heart className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/gestalt" className="hover:underline">
+                    Terapia Gestalt
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Espacio individual de presencia y autoconocimiento enfocado en el aquí y el ahora.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Terapia Gestalt</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Espacio individual de presencia y autoconocimiento enfocado en el aquí y el ahora.
-              </p>
+              <Link href="/gestalt" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 6 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Network className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Network className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/constelaciones" className="hover:underline">
+                    Constelaciones Familiares
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Terapia grupal para ordenar y esclarecer dinámicas familiares inconscientes.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Constelaciones Familiares</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Terapia grupal para ordenar y esclarecer dinámicas familiares inconscientes.
-              </p>
+              <Link href="/constelaciones" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 7 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Users className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Users className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/encuentros" className="hover:underline">
+                    Encuentros de Mujeres
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Círculos de palabra, cuidado mutuo y reconexión guiada en la naturaleza.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Encuentros de Mujeres</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Círculos de palabra, cuidado mutuo y reconexión guiada en la naturaleza.
-              </p>
+              <Link href="/encuentros" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 8 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Activity className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Activity className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/ayuno" className="hover:underline">
+                    Ayuno Terapéutico y Retiros
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Desintoxicación y depuración celular con zumos y caldos en un entorno pacífico.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Ayuno Terapéutico y Retiros</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Desintoxicación y depuración celular con zumos y caldos en un entorno pacífico.
-              </p>
+              <Link href="/ayuno" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
 
             {/* Block 9 */}
-            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition">
-              <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
-                <Award className="w-6 h-6" />
+            <div className="text-center p-6 border border-stone-100 rounded-lg hover:border-[#C5A059]/30 hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 bg-[#800020]/10 flex items-center justify-center rounded-full text-[#800020] mx-auto mb-4">
+                  <Award className="w-6 h-6" />
+                </div>
+                <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">
+                  <Link href="/bienestar-experience" className="hover:underline">
+                    Bienestar Experience &amp; Especiales
+                  </Link>
+                </h4>
+                <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
+                  Espacios de salud, consciencia y bienestar integral con ponentes y especialistas colaboradores.
+                </p>
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#800020] mb-2">Bienestar Experience & Especiales</h4>
-              <p className="text-xs sm:text-sm text-[#1C1C1C]/70 leading-relaxed">
-                Espacios de salud, consciencia y bienestar integral con ponentes y especialistas colaboradores.
-              </p>
+              <Link href="/bienestar-experience" className="inline-block mt-3 text-xs font-semibold text-[#800020] hover:underline">
+                Más información →
+              </Link>
             </div>
           </div>
         </div>
