@@ -82,13 +82,11 @@ export default function BienestarExperience({
 
   const priceLabel = formatServicePrice(activity);
   const scheduleText = activity.scheduleText || "Viernes tarde / Fin de semana";
-  const wassapPhone = getNumeroWassap();
+  const { clean: cleanPhone } = getNumeroWassap();
 
-  const wassapUrl =
-    activity.whatsappBookingUrl ||
-    `https://wa.me/${wassapPhone}?text=${encodeURIComponent(
-      "Hola Salvadora, me gustaría consultar información sobre Bienestar Experience y las Actividades Especiales del centro."
-    )}`;
+  const wassapUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+    "Hola Salvadora, me gustaría consultar información sobre Bienestar Experience y las Actividades Especiales del centro."
+  )}`;
 
   const faqs = [
     {
