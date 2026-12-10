@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AyunoExperience from "@/components/AyunoExperience";
 import { fetchCrmServices } from "@/lib/crmServices";
 import { findActivityBySlugOrId } from "@/lib/activitySlug";
+import { buildEventJsonLd } from "@/lib/eventJsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +60,7 @@ export default async function AyunoPage() {
     findActivityBySlugOrId("ayuno-terapeutico", services) ||
     services.find((s) => /ayuno/i.test(s.name));
 
-  const jsonLdEvent = {
+  const jsonLdEvent = buildEventJsonLd(activity, {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "Retiro de Ayuno Terapéutico - Regeneración y Autofagia",
@@ -93,14 +94,16 @@ export default async function AyunoPage() {
       name: "Salvadora Conesa",
       jobTitle: "Directora del Centro de Yoga, Guía de Retiros de Ayuno (+30 años de experiencia)",
     },
-  };
+  });
 
   return (
     <div className="bg-[#FAF9F6] text-[#1C1C1C] min-h-screen flex flex-col justify-between selection:bg-[#C5A059]/30 selection:text-[#12241D]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
-      />
+      {jsonLdEvent && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
+        />
+      )}
       <Navbar />
 
       <main className="pt-24 sm:pt-28 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

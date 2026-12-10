@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import BanosDeGongExperience from "@/components/BanosDeGongExperience";
 import { fetchCrmServices } from "@/lib/crmServices";
 import { findActivityBySlugOrId } from "@/lib/activitySlug";
+import { buildEventJsonLd } from "@/lib/eventJsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -56,15 +57,13 @@ export default async function BanosDeGongPage() {
     findActivityBySlugOrId("bano-de-gong", services) ||
     services.find((s) => /baño de gong/i.test(s.name));
 
-  const jsonLdEvent = {
+  const jsonLdEvent = buildEventJsonLd(activity, {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "Baños de Gong y Meditación Sonora en Fuenlabrada",
     description:
       "Sesión completa de 2 horas de sonoterapia e inmersión sonora con gongs sinfónicos y cuencos tibetanos conducida por Salvadora Conesa.",
     image: "https://salvadoraconesa.es/imagenes/gong/img__gong.jpg",
-    startDate: activity?.eventStartDate ? new Date(activity.eventStartDate).toISOString() : "2026-12-12T18:00:00+01:00",
-    endDate: activity?.eventEndDate ? new Date(activity.eventEndDate).toISOString() : "2026-12-12T20:00:00+01:00",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -97,12 +96,12 @@ export default async function BanosDeGongPage() {
     offers: {
       "@type": "Offer",
       url: "https://salvadoraconesa.es/banos-de-gong",
-      price: "16.00",
+      price: activity?.price || "16.00",
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       validFrom: "2026-01-01",
     },
-  };
+  });
 
   const jsonLdFaq = {
     "@context": "https://schema.org",
@@ -138,10 +137,12 @@ export default async function BanosDeGongPage() {
   return (
     <div className="bg-[#FAF9F6] text-[#1C1C1C] min-h-screen flex flex-col justify-between selection:bg-[#C5A059]/30 selection:text-[#12241D]">
       {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
-      />
+      {jsonLdEvent && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
