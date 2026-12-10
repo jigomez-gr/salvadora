@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import EncuentrosExperience from "@/components/EncuentrosExperience";
 import { fetchCrmServices } from "@/lib/crmServices";
 import { findActivityBySlugOrId } from "@/lib/activitySlug";
+import { buildEncuentrosEventJsonLd } from "@/lib/encuentrosJsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -58,48 +59,16 @@ export default async function EncuentrosPage() {
     findActivityBySlugOrId("encuentros", services) ||
     services.find((s) => /mujeres|encuentro/i.test(s.name));
 
-  const jsonLdEvent = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: "Encuentro de Mujeres - Círculo de Sororidad y Naturaleza",
-    description:
-      "Jornada y retiro vivencial de reconexión femenina, movimiento en naturaleza, dinámicas al fuego y meditación guiado por Salvadora Conesa.",
-    image: "https://salvadoraconesa.es/imagenes/encuentro_mujeres/06_encuentro_mujeres_circulo_bosque.jpeg",
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: {
-      "@type": "Place",
-      name: "Centro de Yoga Salvadora Conesa y Entorno Natural",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Calle de las Navas, 17",
-        addressLocality: "Fuenlabrada",
-        postalCode: "28944",
-        addressRegion: "Madrid",
-        addressCountry: "ES",
-      },
-    },
-    offers: {
-      "@type": "Offer",
-      name: "Reserva de Plaza Encuentro de Mujeres",
-      price: activity?.price || "0.00",
-      priceCurrency: "EUR",
-      availability: "https://schema.org/LimitedAvailability",
-      url: "https://salvadoraconesa.es/encuentros",
-    },
-    performer: {
-      "@type": "Person",
-      name: "Salvadora Conesa",
-      jobTitle: "Terapeuta Gestalt y Facilitadora de Círculos Femeninos",
-    },
-  };
+  const jsonLdEvent = buildEncuentrosEventJsonLd(activity);
 
   return (
     <div className="bg-[#FAF9F6] text-[#1C1C1C] min-h-screen flex flex-col justify-between selection:bg-[#C5A059]/30 selection:text-[#12241D]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
-      />
+      {jsonLdEvent && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
+        />
+      )}
       <Navbar />
 
       <main className="pt-24 sm:pt-28 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
