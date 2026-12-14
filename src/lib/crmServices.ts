@@ -625,23 +625,13 @@ export async function fetchCrmServices(filters?: {
 
         let textoespecifico = s.textoespecifico;
         if (isGong) {
-          eventDatesText =
-            "📅 Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h\n📍 Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa)\n💛 16 € · 14 € alumnos o si vienes acompañado/a";
-          scheduleText = "Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h";
-          textoespecifico =
-            "🔔 *Baño de Gong · Especial Cierre del Año*\n✨ Especial Sistema Inmunitario";
-          if (description) {
-            description = description
-              .replace(/31\s*de\s*octubre/gi, "12 de diciembre")
-              .replace(/26\s*de\s*septiembre/gi, "12 de diciembre")
-              .replace(/17\s*de\s*octubre/gi, "12 de diciembre")
-              .replace(/21\s*de\s*Noviembre/gi, "12 de diciembre");
-          }
-          // Siempre servir los flyers y vídeo actualizados con fecha 12 de diciembre de 2026
-          flyerUrl = "/flyers/banogongparticular.jpg";
-          flyerParticularUrl = "/flyers/banogongparticular.jpg";
-          flyerPath = "public/flyers/banogongparticular.jpg";
-          flyerParticularPath = "public/flyers/banogongparticular.jpg";
+          eventDatesText = s.eventDatesText || null;
+          scheduleText = s.scheduleText || null;
+          textoespecifico = s.textoespecifico || null;
+          flyerUrl = flyerUrl || "/flyers/banogongparticular.jpg";
+          flyerParticularUrl = flyerParticularUrl || "/flyers/banogongparticular.jpg";
+          flyerPath = flyerPath || "public/flyers/banogongparticular.jpg";
+          flyerParticularPath = flyerParticularPath || "public/flyers/banogongparticular.jpg";
         }
 
         let videoParticularUrl = resolveUrl(s.videoParticularUrl);
@@ -664,14 +654,14 @@ export async function fetchCrmServices(filters?: {
 
         if (isBienestar) {
           eventDatesText = s.eventDatesText || null;
-          scheduleText = s.scheduleText || "Viernes por la tarde";
-          textoespecifico = s.textoespecifico || "El próximo evento está en estudio y preparación";
-          flyerUrl = "/flyers/bienestar.png";
-          flyerPath = "public/flyers/bienestar.png";
+          scheduleText = s.scheduleText || null;
+          textoespecifico = s.textoespecifico || null;
+          flyerUrl = flyerUrl || "/flyers/bienestar.png";
+          flyerPath = flyerPath || "public/flyers/bienestar.png";
           flyerParticularUrl = s.flyerParticularUrl ? resolveUrl(s.flyerParticularUrl) : null;
           flyerParticularPath = s.flyerParticularPath || null;
-          videoParticularUrl = "/videos/Promo_Bienestar-Experience-2026_1920x1080.mp4";
-          videoParticularPath = "media_base/videos/Promo_Bienestar-Experience-2026_1920x1080.mp4";
+          videoParticularUrl = videoParticularUrl || "/videos/Promo_Bienestar-Experience-2026_1920x1080.mp4";
+          videoParticularPath = videoParticularPath || "media_base/videos/Promo_Bienestar-Experience-2026_1920x1080.mp4";
         }
 
         const telegramBookingUrl =
@@ -773,12 +763,6 @@ export function formatServiceDate(service: CrmService): string {
     return service.textosinfechadefinitiva || "Fecha por confirmar";
   }
   const dateText = service.eventDatesText || service.scheduleText || "";
-  if (/constelaci/i.test(service.name) && /27\s*de\s*septiembre/i.test(dateText)) {
-    return "Domingo 25 de Octubre de 2026 (10:00 a 14:00)";
-  }
-  if (/baño de gong|gong/i.test(service.name)) {
-    return service.eventDatesText || "Sábado 21 de Noviembre de 2026 (18:00 a 20:00)";
-  }
   return dateText;
 }
 
