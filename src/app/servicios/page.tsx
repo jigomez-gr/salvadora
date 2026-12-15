@@ -26,6 +26,7 @@ import {
   Send,
 } from "lucide-react";
 import { SimuladorDiagnosticoModal } from "@/components/SimuladorDiagnosticoModal";
+import { ComoLlegarVideoButton } from "@/components/ComoLlegarVideoButton";
 import { triggerCrmChat } from "@/components/ChatBubbleWidget";
 import { VapiVoiceBookingButton } from "@/components/VapiVoiceBookingButton";
 import { triggerVapiCall } from "@/components/VapiCallModal";
@@ -1102,6 +1103,7 @@ function ServiciosContent() {
                     </p>
                   </div>
                 </div>
+                <ComoLlegarVideoButton variant="banner" />
               </div>
             )}
 

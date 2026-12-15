@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import WhatsAppContactSection from "@/components/WhatsAppContactSection";
 import WhatsAppQuickBanner from "@/components/WhatsAppQuickBanner";
 import BajaServiciosSection from "@/components/BajaServiciosSection";
+import { ComoLlegarVideoButton } from "@/components/ComoLlegarVideoButton";
 import { fetchCrmServices, findServiceByCodeOrId, formatDuration } from "@/lib/crmServices";
 
 export const dynamic = "force-dynamic";
@@ -321,6 +322,8 @@ export default async function Home() {
               <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Reservas Email / Wassap / Telegram</span>
             </a>
+
+            <ComoLlegarVideoButton variant="pill" />
           </div>
         </div>
 
