@@ -16,7 +16,7 @@ export default function HeroActividadesDropdown() {
             type="button"
             data-hero-actividades-trigger="true"
             onClick={handleClick}
-            className="hero-cta-btn w-full sm:w-auto flex items-center justify-center gap-1.5 h-[40px] sm:h-12 px-7 sm:px-8 border border-[#C5A059] text-xs font-bold uppercase tracking-widest rounded-md text-[#800020] hover:text-white bg-white hover:bg-[#800020] shadow-sm hover:scale-102 transition duration-250 cursor-pointer select-none group"
+            className="hero-cta-btn w-full sm:w-auto flex items-center justify-center gap-1.5 h-[32px] sm:h-12 px-7 sm:px-8 border border-[#C5A059] text-xs font-bold uppercase tracking-widest rounded-md text-[#800020] hover:text-white bg-white hover:bg-[#800020] shadow-sm hover:scale-102 transition duration-250 cursor-pointer select-none group"
             title="Desplegar menú de actividades en la barra superior"
         >
             <span>Ver Actividades</span>
