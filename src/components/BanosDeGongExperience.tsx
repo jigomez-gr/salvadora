@@ -50,9 +50,11 @@ export default function BanosDeGongExperience({
 
   const priceFormatted = formatServicePrice(gongService);
   const nextDateText =
-    gongService.eventDatesText ||
-    gongService.scheduleText ||
-    "📅 Sábado 12 de diciembre de 2026, de 18:00 a 20:00 h\n📍 Club Social Parque Granada, Calle Holanda 1 · Fuenlabrada (Junto al Metro Parque Europa)\n💛 16 € · 14 € alumnos o si vienes acompañado/a";
+    gongService.sinfechadefinitiva === "S"
+      ? gongService.textosinfechadefinitiva || "Fecha por confirmar"
+      : gongService.eventDatesText ||
+        gongService.scheduleText ||
+        "Fecha por confirmar";
   const durationText = gongService.durationMinutes
     ? `${Math.floor(gongService.durationMinutes / 60)} horas`
     : "2 horas (120 min)";
@@ -599,7 +601,9 @@ export default function BanosDeGongExperience({
               <p className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
                 {nextDateText}
               </p>
-              <span className="text-[11px] text-stone-500 block">Convocatoria confirmada</span>
+              <span className="text-[11px] text-stone-500 block">
+                {gongService.sinfechadefinitiva === "S" ? "Pendiente de nueva fecha" : "Convocatoria confirmada"}
+              </span>
             </div>
 
             {/* Duración */}

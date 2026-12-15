@@ -59,9 +59,11 @@ export default function EncuentrosExperience({
     FALLBACK_CRM_SERVICES[6];
 
   const nextDateText =
-    encuentrosService.eventDatesText ||
-    encuentrosService.scheduleText ||
-    "Convocatoria de Primavera / Próxima fecha por confirmar";
+    encuentrosService.sinfechadefinitiva === "S"
+      ? encuentrosService.textosinfechadefinitiva || "Fecha por confirmar"
+      : encuentrosService.eventDatesText ||
+        encuentrosService.scheduleText ||
+        "Fecha por confirmar";
   const durationText = encuentrosService.durationMinutes
     ? `${Math.round(encuentrosService.durationMinutes / 60)} horas`
     : "Jornada vivencial";

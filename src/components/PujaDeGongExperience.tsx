@@ -58,9 +58,11 @@ export default function PujaDeGongExperience({
 
   const priceFormatted = formatServicePrice(pujaService) || "90 €";
   const nextDateText =
-    pujaService.eventDatesText ||
-    pujaService.scheduleText ||
-    "Dos encuentros: la primera puja es próximamente y la segunda en marzo 2027";
+    pujaService.sinfechadefinitiva === "S"
+      ? pujaService.textosinfechadefinitiva || "Fecha por confirmar"
+      : pujaService.eventDatesText ||
+        pujaService.scheduleText ||
+        "Fecha por confirmar";
   const durationText = pujaService.durationMinutes
     ? `${Math.round(pujaService.durationMinutes / 60)} horas`
     : "11 horas continuadas";

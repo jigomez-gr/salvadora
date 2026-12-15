@@ -60,9 +60,11 @@ export default function ConstelacionesExperience({
     FALLBACK_CRM_SERVICES[5];
 
   const nextDateText =
-    constelarService.eventDatesText ||
-    constelarService.scheduleText ||
-    "Talleres mensuales en fin de semana (Próxima convocatoria en preparación)";
+    constelarService.sinfechadefinitiva === "S"
+      ? constelarService.textosinfechadefinitiva || "Fecha por confirmar"
+      : constelarService.eventDatesText ||
+        constelarService.scheduleText ||
+        "Fecha por confirmar";
   const durationText = constelarService.durationMinutes
     ? `${Math.round(constelarService.durationMinutes / 60)} horas`
     : "4 horas vivenciales";

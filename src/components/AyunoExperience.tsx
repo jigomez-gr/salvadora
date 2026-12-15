@@ -62,9 +62,11 @@ export default function AyunoExperience({
 
   const priceFormatted = formatServicePrice(ayunoService) || "250 €";
   const nextDateText =
-    ayunoService.eventDatesText ||
-    ayunoService.scheduleText ||
-    "Del viernes 9 al lunes 12 de octubre (4 días de inmersión)";
+    ayunoService.sinfechadefinitiva === "S"
+      ? ayunoService.textosinfechadefinitiva || "Fecha por confirmar"
+      : ayunoService.eventDatesText ||
+        ayunoService.scheduleText ||
+        "Fecha por confirmar";
   const durationText = ayunoService.durationMinutes
     ? `${Math.round(ayunoService.durationMinutes / 1440)} días completos`
     : "4 días (de viernes a lunes)";

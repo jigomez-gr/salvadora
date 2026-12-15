@@ -76,9 +76,11 @@ export default function BienestarExperience({
 
   // Datos prácticos
   const datesText =
-    activity.eventDatesText ||
-    activity.scheduleText ||
-    "Viernes por la tarde · Convocatorias anuales y periódicas";
+    activity.sinfechadefinitiva === "S"
+      ? activity.textosinfechadefinitiva || "Fecha por confirmar"
+      : activity.eventDatesText ||
+        activity.scheduleText ||
+        "Fecha por confirmar";
 
   const priceLabel = formatServicePrice(activity);
   const scheduleText = activity.scheduleText || "Viernes tarde / Fin de semana";
